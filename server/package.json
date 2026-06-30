@@ -1,0 +1,32 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@google/genai": "^1.38.0",
+    "axios": "^1.13.3",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "kokoro-js": "^1.2.1",
+    "mongoose": "^9.1.5",
+    "node-fetch": "^3.3.2",
+    "node-wav": "^0.0.2",
+    "nodemailer": "^7.0.13",
+    "nodemon": "^3.1.11",
+    "pdfkit": "^0.17.2",
+    "wav": "^1.0.2"
+  }
+}
