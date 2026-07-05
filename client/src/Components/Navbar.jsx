@@ -1394,7 +1394,7 @@ const Navbar = ({ children }) => {
           icon: <Settings size={20} />,
         },
         {
-          path: "/help",
+          path: "/support",
           label: "Help & Support",
           icon: <HelpCircle size={20} />,
         },

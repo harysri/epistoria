@@ -11,6 +11,8 @@ import ForgotPassword from "./Pages/ForgotPassword.jsx";
 import Home from "./Pages/Home.jsx";
 import Login from "./Pages/Login.jsx";
 import Signup from "./Pages/Signup.jsx";
+import Profile from "./Pages/Profile.jsx";
+import Support from "./Pages/Support.jsx";
 
 function App() {
   return (
@@ -27,6 +29,8 @@ function App() {
             <Route path="/my-stories" element={<MyStories />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/story/:id" element={<StoryDetail />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/support" element={<Support />} />
           </Routes>
           <Footer />
         </Navbar>

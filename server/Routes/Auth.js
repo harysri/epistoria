@@ -521,7 +521,7 @@ router.post("/login", async (req, res) => {
         createdAt: user.createdAt,
       },
       process.env.JWT_SECRET,
-      { expiresIn: "1h" },
+      { expiresIn: "2h" },
     );
 
     res.json({
@@ -896,6 +896,122 @@ router.post("/reset-password", async (req, res) => {
     res
       .status(500)
       .json({ message: "Failed to reset password. Please try again." });
+  }
+});
+
+// ==========================================
+// View Profile
+// GET /api/auth/profile
+// Protected — requires JWT
+// ==========================================
+router.get("/profile", authenticate, async (req, res) => {
+  try {
+    const user = await MemberModel.findById(req.user._id).select(
+      "fullName email createdAt",
+    );
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    res.json({
+      fullName: user.fullName,
+      email: user.email,
+      createdAt: user.createdAt,
+    });
+  } catch (error) {
+    console.error("View profile error:", error);
+    res.status(500).json({ message: "Failed to fetch profile" });
+  }
+});
+
+// ==========================================
+// Update Profile
+// PUT /api/auth/profile
+// Body: { fullName?, email? }
+// Protected — requires JWT
+// ==========================================
+router.put("/profile", authenticate, async (req, res) => {
+  try {
+    const { fullName, email } = req.body;
+
+    if (!fullName && !email) {
+      return res
+        .status(400)
+        .json({
+          message: "At least one field (fullName or email) is required",
+        });
+    }
+
+    // If email is being changed, check it's not taken
+    if (email) {
+      const existing = await MemberModel.findOne({
+        email: email.toLowerCase(),
+        _id: { $ne: req.user._id },
+      });
+      if (existing) {
+        return res.status(400).json({ message: "Email already in use" });
+      }
+    }
+
+    const updates = {};
+    if (fullName) updates.fullName = fullName;
+    if (email) updates.email = email.toLowerCase();
+
+    const updatedUser = await MemberModel.findByIdAndUpdate(
+      req.user._id,
+      { $set: updates },
+      { new: true },
+    ).select("fullName email");
+
+    res.json({
+      fullName: updatedUser.fullName,
+      email: updatedUser.email,
+    });
+  } catch (error) {
+    console.error("Update profile error:", error);
+    res.status(500).json({ message: "Failed to update profile" });
+  }
+});
+
+// ==========================================
+// Change Password
+// POST /api/auth/change-password
+// Body: { currentPassword, newPassword }
+// Protected — requires JWT
+// ==========================================
+router.post("/change-password", authenticate, async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+
+    if (!currentPassword || !newPassword) {
+      return res
+        .status(400)
+        .json({ message: "Current password and new password are required" });
+    }
+
+    if (newPassword.length < 8) {
+      return res
+        .status(400)
+        .json({ message: "New password must be at least 8 characters" });
+    }
+
+    const user = await MemberModel.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const isMatch = await bcrypt.compare(currentPassword, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: "Current password is incorrect" });
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    user.password = hashedPassword;
+    await user.save();
+
+    res.json({ message: "Password changed successfully" });
+  } catch (error) {
+    console.error("Change password error:", error);
+    res.status(500).json({ message: "Failed to change password" });
   }
 });
 
