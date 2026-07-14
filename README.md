@@ -1,6 +1,8 @@
 <div align="center">
 
-# 📖 Epistoria
+<p align="center">
+  <img src="./assets/epistoria-logo.svg" alt="Epistoria" width="650" />
+</p>
 
 ### _AI-Powered Storytelling Platform_
 
