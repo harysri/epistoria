@@ -934,11 +934,9 @@ router.put("/profile", authenticate, async (req, res) => {
     const { fullName, email } = req.body;
 
     if (!fullName && !email) {
-      return res
-        .status(400)
-        .json({
-          message: "At least one field (fullName or email) is required",
-        });
+      return res.status(400).json({
+        message: "At least one field (fullName or email) is required",
+      });
     }
 
     // If email is being changed, check it's not taken

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900"
+     height="120"
+     viewBox="0 0 900 120">
+
+  <defs>
+    <!-- Icon Gradient -->
+    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+
+    <!-- Text Gradient -->
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Center Everything -->
+  <g transform="translate(200,0)">
+
+
+
+    <!-- Text -->
+    <text
+      x="75"
+      y="60"
+      dominant-baseline="middle"
+      font-family="Inter, Segoe UI, Arial, sans-serif"
+      font-size="100"
+      font-weight="800"
+      fill="url(#textGradient)"
+      letter-spacing="-1">
+      Epistoria
+    </text>
+
+  </g>
+
+</svg>
