@@ -16,8 +16,6 @@
 
 **Turn abstract ideas into immersive audio-visual narratives in seconds.**
 
-[🚀 Live Demo](#) • [📖 Documentation](#) • [🐛 Report Bug](#) • [💡 Request Feature](#)
-
 </div>
 
 ---
@@ -150,7 +148,7 @@
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 ### Home Page
 
@@ -253,10 +251,6 @@ GEMINI_API_KEY=your_gemini_api_key
 EMAIL_USER=your_email@gmail.com
 EMAIL_APP_PASSWORD=your_gmail_app_password
 ```
-
-> **⚠️ Security:** Never commit your `.env` file to version control. Add it to `.gitignore` immediately.
-
----
 
 ## 📁 Folder Structure
 
@@ -396,39 +390,6 @@ All saved stories appear under **My Stories** (`/my-stories`). You can:
 - Search by keyword, genre, or tone
 - Mark favorites for quick access
 - View detailed statistics (total stories, words, genre breakdown)
-
----
-
-## 🚢 Deployment
-
-### Frontend (Vite build)
-
-```bash
-cd client
-npm run build    # Outputs to /client/dist
-```
-
-Deploy the `/client/dist` folder to any static host:
-
-- [Vercel](https://vercel.com)
-- [Netlify](https://netlify.com)
-- [GitHub Pages](https://pages.github.com)
-
-### Backend (Express + Node)
-
-```bash
-cd server
-npm start        # Runs nodemon index.js
-```
-
-Deploy to:
-
-- [Railway](https://railway.app)
-- [Render](https://render.com)
-- [Fly.io](https://fly.io)
-- [AWS EC2](https://aws.amazon.com/ec2/)
-
-> **Note:** Set all environment variables on your hosting platform — never hardcode secrets.
 
 ---
 
